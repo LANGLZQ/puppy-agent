@@ -1,0 +1,6 @@
+[project]
+name = "puppy-agent"
+version = "1.4.0"
+description = "多智能体编排：角色预设+DAG 并行+检查点恢复+超时取消+模板报告+舰队/记忆/渠道（无广告）"
+requires-python = ">=3.9"
+dependencies = []

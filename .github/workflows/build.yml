@@ -1,0 +1,25 @@
+name: 打包软件
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+env:
+  PYTHONUTF8: "1"
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyinstaller
+      - run: python -m unittest discover -s tests -v
+      - run: python build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: puppy-agent-${{ matrix.os }}
+          path: dist/
